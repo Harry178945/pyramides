@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  titre="Page introuvable"
+  description="La page demandée n'existe pas."
+  noindex={true}
+>
+  <section class="section">
+    <div class="conteneur conteneur-etroit centre">
+      <p class="code">404</p>
+      <h1>Cette page n'existe pas</h1>
+      <p class="intro">Le lien est peut-être erroné ou la page a été déplacée.</p>
+      <a href="/" class="btn btn--accent">Retour à l'accueil</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .centre {
+    text-align: center;
+  }
+  .code {
+    font-family: var(--police-titre);
+    font-size: clamp(3rem, 2rem + 8vw, 6rem);
+    font-weight: 700;
+    color: var(--or-400);
+    line-height: 1;
+  }
+  .intro {
+    color: var(--texte-doux);
+    font-size: var(--t-lg);
+    margin: 1rem 0 1.5rem;
+  }
+</style>

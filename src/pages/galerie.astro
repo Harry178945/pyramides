@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PhotoPlaceholder from "../components/PhotoPlaceholder.astro";
+
+// Albums par événement — les photos/vidéos sont à fournir par l'école.
+const albums = [
+  { titre: "Rentrée scolaire", nbPhotos: 0 },
+  { titre: "Journée culturelle", nbPhotos: 0 },
+  { titre: "Remise des prix", nbPhotos: 0 },
+  { titre: "Activités sportives", nbPhotos: 0 },
+  { titre: "Sorties pédagogiques", nbPhotos: 0 },
+  { titre: "Vie de classe", nbPhotos: 0 },
+];
+---
+
+<BaseLayout
+  titre="Galerie"
+  description="Photos et vidéos de la vie au Complexe Scolaire Les Pyramides : événements, sorties, sport et activités."
+>
+  <PageHeader
+    chapeau="En images"
+    titre="Galerie"
+    intro="Albums photos et vidéos de la vie de l'école, classés par événement."
+  />
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="grille grille-3">
+        {
+          albums.map((a) => (
+            <figure class="album">
+              <PhotoPlaceholder libelle={a.titre} ratio="4/3" />
+              <figcaption>
+                <strong>{a.titre}</strong>
+                <span>{a.nbPhotos > 0 ? `${a.nbPhotos} photos` : "Photos à venir"}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="note">
+        Les albums seront remplis après la séance photo. Les images sont compressées
+        automatiquement (WebP) pour un chargement rapide.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .album {
+    margin: 0;
+  }
+  .album figcaption {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0.6rem;
+  }
+  .album figcaption span {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+  }
+  .note {
+    text-align: center;
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    margin-top: 2rem;
+  }
+</style>

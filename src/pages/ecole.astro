@@ -1,0 +1,167 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PhotoPlaceholder from "../components/PhotoPlaceholder.astro";
+import CtaInscription from "../components/CtaInscription.astro";
+import { site } from "../data/site";
+
+const valeurs = [
+  { titre: "Exigence", texte: "Un niveau élevé et un travail sérieux, pour préparer l'avenir de chaque élève." },
+  { titre: "Bienveillance", texte: "Un cadre chaleureux où chaque enfant se sent écouté et en sécurité." },
+  { titre: "Discipline", texte: "Des repères clairs et un respect mutuel entre élèves, parents et enseignants." },
+  { titre: "Ouverture", texte: "Culture, sport et numérique pour former des esprits curieux et complets." },
+];
+
+const equipe = [
+  { nom: "À confirmer", role: "Direction générale" },
+  { nom: "À confirmer", role: "Direction des études" },
+  { nom: "À confirmer", role: "Surveillance générale" },
+];
+
+const infrastructures = [
+  "Salles de classe spacieuses",
+  "Salle informatique",
+  "Laboratoire",
+  "Cour et terrain de sport",
+  "Cantine",
+  "Transport scolaire (à confirmer)",
+];
+---
+
+<BaseLayout
+  titre="L'école"
+  description="Histoire, valeurs, équipe de direction et infrastructures du Complexe Scolaire Les Pyramides à Cotonou."
+>
+  <PageHeader
+    chapeau="L'établissement"
+    titre="Une école de confiance à Cotonou"
+    intro={`${site.statut}, de la maternelle à la Terminale.`}
+  />
+
+  <section class="section">
+    <div class="conteneur deux-colonnes">
+      <div class="prose">
+        <h2>Notre histoire</h2>
+        <p>
+          Fondé il y a {site.fondation.anciennete} ans, le {site.nom} accueille les enfants
+          de Cotonou de la maternelle à la Terminale. <strong>(Texte à compléter avec
+          l'histoire réelle de l'école.)</strong>
+        </p>
+        <h2>Le mot de la direction</h2>
+        <p>
+          <em>« Espace réservé au mot du fondateur ou du directeur (10 à 15 lignes), à
+          fournir par l'école. »</em>
+        </p>
+      </div>
+      <PhotoPlaceholder libelle="Bâtiment / cour de l'école" ratio="4/3" />
+    </div>
+  </section>
+
+  <section class="section section--bleu-clair">
+    <div class="conteneur">
+      <div class="titre-section">
+        <span class="chapeau">Nos valeurs</span>
+        <h2>Ce qui nous guide</h2>
+      </div>
+      <div class="grille grille-4">
+        {
+          valeurs.map((v) => (
+            <div class="carte valeur">
+              <span class="pyramide" aria-hidden="true" />
+              <h3>{v.titre}</h3>
+              <p>{v.texte}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="titre-section">
+        <span class="chapeau">L'équipe</span>
+        <h2>La direction</h2>
+      </div>
+      <div class="grille grille-3">
+        {
+          equipe.map((m) => (
+            <div class="carte membre">
+              <PhotoPlaceholder libelle={m.role} ratio="1/1" rond={true} />
+              <h3>{m.nom}</h3>
+              <p>{m.role}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="note">Noms et photos à fournir par l'école.</p>
+    </div>
+  </section>
+
+  <section class="section section--sable">
+    <div class="conteneur">
+      <div class="titre-section">
+        <span class="chapeau">Nos infrastructures</span>
+        <h2>Un cadre adapté aux apprentissages</h2>
+      </div>
+      <ul class="infra">
+        {infrastructures.map((i) => <li class="carte">{i}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaInscription />
+</BaseLayout>
+
+<style>
+  .deux-colonnes {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 880px) {
+    .deux-colonnes {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+  .valeur {
+    text-align: center;
+  }
+  .valeur h3 {
+    margin-top: 0.75rem;
+    font-size: var(--t-lg);
+  }
+  .valeur p {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    margin-top: 0.4rem;
+  }
+  .membre {
+    text-align: center;
+  }
+  .membre h3 {
+    margin-top: 1rem;
+    font-size: var(--t-lg);
+  }
+  .membre p {
+    color: var(--texte-doux);
+  }
+  .note {
+    text-align: center;
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    margin-top: 1.5rem;
+  }
+  .infra {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  .infra li {
+    font-weight: 600;
+    text-align: center;
+  }
+</style>

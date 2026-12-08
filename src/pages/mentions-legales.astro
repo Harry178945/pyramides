@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  titre="Mentions légales"
+  description="Mentions légales du site du Complexe Scolaire Les Pyramides."
+  noindex={true}
+>
+  <PageHeader titre="Mentions légales" />
+  <section class="section">
+    <div class="conteneur conteneur-etroit prose">
+      <p class="note">Modèle à compléter avec les informations officielles de l'école.</p>
+
+      <h2>Éditeur du site</h2>
+      <p>
+        {site.nom} — {site.statut}<br />
+        {site.contact.adresse}<br />
+        Téléphone : {site.contact.telephones[0]}<br />
+        E-mail : {site.contact.emailSecretariat}
+      </p>
+      <p>Directeur de la publication : <em>(nom à compléter)</em>.</p>
+
+      <h2>Hébergement</h2>
+      <p>
+        Le site est hébergé par <em>(nom et coordonnées de l'hébergeur à compléter)</em>.
+      </p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        L'ensemble des contenus de ce site (textes, images, logo) est la propriété du
+        {site.nom}, sauf mention contraire. Toute reproduction sans autorisation est interdite.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Pour toute question concernant le site, écrivez à
+        <a href={`mailto:${site.contact.emailSecretariat}`}>{site.contact.emailSecretariat}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .note {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    font-style: italic;
+  }
+</style>

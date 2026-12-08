@@ -1,0 +1,149 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import CtaInscription from "../components/CtaInscription.astro";
+import { frais, echeancier, afficherMontants, fcfa } from "../data/frais";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  titre="Frais de scolarité"
+  description="Frais de scolarité du Complexe Scolaire Les Pyramides par niveau, échéancier en tranches et moyens de paiement (MTN MoMo, Moov Money, espèces, virement)."
+>
+  <PageHeader
+    chapeau="Scolarité"
+    titre="Frais de scolarité"
+    intro="Des frais clairs, un paiement possible en plusieurs tranches, et plusieurs moyens de règlement."
+  />
+
+  <section class="section">
+    <div class="conteneur conteneur-etroit">
+      {
+        afficherMontants ? (
+          <>
+            <div class="tableau-enveloppe">
+              <table class="tableau">
+                <thead>
+                  <tr>
+                    <th scope="col">Niveau</th>
+                    <th scope="col">Inscription</th>
+                    <th scope="col">Scolarité / an</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {frais.map((f) => (
+                    <tr>
+                      <th scope="row">{f.niveau}</th>
+                      <td>{fcfa(f.inscription)}</td>
+                      <td>{fcfa(f.scolarite)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="note">
+              Montants indicatifs, à confirmer par la direction. Mis à jour chaque rentrée.
+            </p>
+
+            <h2 class="sous-titre">Paiement en plusieurs tranches</h2>
+            <div class="tableau-enveloppe">
+              <table class="tableau">
+                <thead>
+                  <tr>
+                    <th scope="col">Tranche</th>
+                    <th scope="col">Échéance</th>
+                    <th scope="col">Part</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {echeancier.map((e) => (
+                    <tr>
+                      <th scope="row">{e.tranche}</th>
+                      <td>{e.moment}</td>
+                      <td>{e.part}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ) : (
+          <div class="carte sur-demande">
+            <h2>Frais communiqués sur demande</h2>
+            <p>
+              Contactez le secrétariat pour recevoir la grille des frais détaillée selon
+              le niveau de votre enfant.
+            </p>
+          </div>
+        )
+      }
+
+      <h2 class="sous-titre">Moyens de paiement acceptés</h2>
+      <ul class="paiements">
+        {site.paiements.map((p) => <li class="badge badge--bleu">{p}</li>)}
+      </ul>
+      <p class="note">
+        Le paiement en ligne (MTN MoMo, Moov Money) sera proposé via l'espace parents.
+      </p>
+    </div>
+  </section>
+
+  <CtaInscription />
+</BaseLayout>
+
+<style>
+  .tableau-enveloppe {
+    overflow-x: auto;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-sm);
+  }
+  .tableau {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--blanc);
+    min-width: 420px;
+  }
+  .tableau th,
+  .tableau td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--gris-100);
+  }
+  .tableau thead th {
+    background: var(--bleu-700);
+    color: #fff;
+    font-size: var(--t-sm);
+  }
+  .tableau tbody th {
+    font-weight: 700;
+    color: var(--bleu-900);
+  }
+  .tableau tbody tr:last-child th,
+  .tableau tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .tableau td {
+    font-variant-numeric: tabular-nums;
+  }
+  .sous-titre {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .note {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    margin-top: 0.75rem;
+  }
+  .paiements {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .sur-demande {
+    background: var(--bleu-50);
+  }
+</style>

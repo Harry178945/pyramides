@@ -1,0 +1,38 @@
+---
+import { annonce } from "../data/annonce";
+---
+
+{
+  annonce.active && (
+    <div class="bandeau-annonce" role="region" aria-label="Annonce">
+      <div class="conteneur bandeau-annonce__contenu">
+        <span>{annonce.message}</span>
+        {annonce.lienHref && (
+          <a href={annonce.lienHref}>{annonce.lienTexte} →</a>
+        )}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .bandeau-annonce {
+    background: var(--bleu-900);
+    color: #fff;
+    font-size: var(--t-sm);
+  }
+  .bandeau-annonce__contenu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.75rem;
+    padding-block: 0.55rem;
+    text-align: center;
+  }
+  .bandeau-annonce a {
+    color: var(--or-400);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { lienWhatsApp } from "../data/site";
+---
+
+<BaseLayout
+  titre="Demande envoyée"
+  description="Votre demande a bien été envoyée au secrétariat du Complexe Scolaire Les Pyramides."
+  noindex={true}
+>
+  <section class="section">
+    <div class="conteneur conteneur-etroit merci">
+      <div class="merci__icone" aria-hidden="true">✓</div>
+      <h1>Merci, votre demande est bien partie&nbsp;!</h1>
+      <p class="merci__intro">
+        Le secrétariat a reçu votre demande de préinscription. Nous vous recontacterons
+        très prochainement par téléphone ou WhatsApp pour la suite.
+      </p>
+      <p>En attendant, vous pouvez :</p>
+      <div class="merci__actions">
+        <a
+          href={lienWhatsApp("Bonjour, je viens d'envoyer une demande de préinscription.")}
+          class="btn btn--accent"
+          target="_blank"
+          rel="noopener">Nous écrire sur WhatsApp</a
+        >
+        <a href="/" class="btn btn--contour">Retour à l'accueil</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .merci {
+    text-align: center;
+  }
+  .merci__icone {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1.5rem;
+    display: grid;
+    place-items: center;
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--vert-600);
+    border-radius: var(--rayon-rond);
+  }
+  .merci__intro {
+    font-size: var(--t-lg);
+    color: var(--texte-doux);
+    margin-top: 1rem;
+  }
+  .merci__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import PhotoPlaceholder from "../../components/PhotoPlaceholder.astro";
+import CtaInscription from "../../components/CtaInscription.astro";
+import { cycles } from "../../data/cycles";
+
+export function getStaticPaths() {
+  return cycles.map((cycle) => ({
+    params: { slug: cycle.slug },
+    props: { cycle },
+  }));
+}
+
+const { cycle } = Astro.props;
+---
+
+<BaseLayout
+  titre={cycle.titre}
+  description={`${cycle.titre} au Complexe Scolaire Les Pyramides à Cotonou (${cycle.ages}) : ${cycle.resume}`}
+>
+  <PageHeader chapeau="Nos cycles" titre={cycle.titre} intro={cycle.resume} />
+
+  <section class="section">
+    <div class="conteneur cycle-detail">
+      <div>
+        <div class="infos-cles">
+          <div class="info">
+            <span class="info__label">Âges</span>
+            <span class="info__valeur">{cycle.ages}</span>
+          </div>
+          <div class="info">
+            <span class="info__label">Classes</span>
+            <span class="info__valeur">{cycle.classes}</span>
+          </div>
+          {
+            cycle.examens && (
+              <div class="info">
+                <span class="info__label">Examen</span>
+                <span class="info__valeur">{cycle.examens}</span>
+              </div>
+            )
+          }
+        </div>
+
+        <h2>Ce que nous proposons</h2>
+        <ul class="points">
+          {cycle.points.map((p) => <li>{p}</li>)}
+        </ul>
+        <p class="note">Détails à confirmer par la direction (effectifs, matières, horaires).</p>
+      </div>
+
+      <aside>
+        <PhotoPlaceholder libelle={`Élèves du cycle ${cycle.nom}`} ratio="4/3" />
+      </aside>
+    </div>
+  </section>
+
+  <CtaInscription titre={`Préinscrire mon enfant en ${cycle.nom}`} />
+</BaseLayout>
+
+<style>
+  .cycle-detail {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (min-width: 880px) {
+    .cycle-detail {
+      grid-template-columns: 1.3fr 0.7fr;
+    }
+  }
+  .infos-cles {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    margin-bottom: 2rem;
+  }
+  .info {
+    background: var(--bleu-50);
+    border: 1px solid var(--bleu-100);
+    border-radius: var(--rayon);
+    padding: 1rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+  .info__label {
+    font-size: var(--t-sm);
+    color: var(--accent-texte);
+    font-weight: 700;
+  }
+  .info__valeur {
+    font-weight: 600;
+  }
+  .points {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding-left: 1.1em;
+  }
+  .note {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    margin-top: 1.5rem;
+  }
+</style>

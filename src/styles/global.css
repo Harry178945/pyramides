@@ -1,0 +1,426 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   SYSTÈME DE DESIGN — Complexe Scolaire Les Pyramides
+   Mobile d'abord · Texte ≥ 16px · Contrastes forts · WCAG 2.1 AA
+   Thème « pyramides » : bleu de confiance + or chaleureux, motif triangle.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ---- Couleurs de marque ---- */
+  --bleu-900: #0b2a47; /* bleu nuit — titres, pied de page */
+  --bleu-800: #0f3a5f;
+  --bleu-700: #13456f; /* bleu principal — en-tête, boutons */
+  --bleu-600: #1a5588;
+  --bleu-100: #e7eef5; /* fond bleu très clair */
+  --bleu-50: #f4f8fb;
+
+  --or-600: #c47d18; /* or foncé — texte sur fond clair */
+  --or-500: #e0921f; /* or chaleureux — accent principal */
+  --or-400: #f0a838;
+  --or-100: #fdf1dc; /* fond or très clair */
+
+  --sable-50: #fbf8f3; /* fond chaud de page */
+  --vert-600: #1f7a52; /* réussite / validations */
+  --vert-100: #e4f3ec;
+  --rouge-600: #c0392b; /* erreurs / bandeau urgent */
+
+  /* ---- Neutres ---- */
+  --gris-900: #1b2430; /* texte principal */
+  --gris-700: #3f4a59;
+  --gris-600: #5a6676; /* texte secondaire */
+  --gris-400: #9aa4b2;
+  --gris-300: #cbd2db;
+  --gris-200: #e3e8ee;
+  --gris-100: #f1f4f8;
+  --blanc: #ffffff;
+
+  /* ---- Rôles ---- */
+  --fond: var(--sable-50);
+  --fond-carte: var(--blanc);
+  --texte: var(--gris-900);
+  --texte-doux: var(--gris-600);
+  --marque: var(--bleu-700);
+  --accent: var(--or-500);
+  --accent-texte: var(--or-600);
+  --bordure: var(--gris-200);
+
+  /* ---- Typographie ---- */
+  --police-titre: Georgia, "Times New Roman", "Noto Serif", serif;
+  --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+
+  /* Échelle fluide (mobile → desktop) */
+  --t-xs: 0.8125rem; /* 13px — mentions légales uniquement */
+  --t-sm: 0.9375rem; /* 15px */
+  --t-base: 1.0625rem; /* 17px — corps de texte (≥ 16px exigé) */
+  --t-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.3rem);
+  --t-xl: clamp(1.35rem, 1.2rem + 0.9vw, 1.7rem);
+  --t-2xl: clamp(1.7rem, 1.4rem + 1.6vw, 2.4rem);
+  --t-3xl: clamp(2.1rem, 1.6rem + 2.6vw, 3.2rem);
+
+  /* ---- Espacements ---- */
+  --espace-section: clamp(3rem, 2rem + 5vw, 5.5rem);
+  --rayon-sm: 8px;
+  --rayon: 14px;
+  --rayon-lg: 22px;
+  --rayon-rond: 999px;
+
+  /* ---- Ombres douces ---- */
+  --ombre-sm: 0 1px 2px rgba(11, 42, 71, 0.06), 0 1px 3px rgba(11, 42, 71, 0.08);
+  --ombre: 0 4px 10px rgba(11, 42, 71, 0.08), 0 2px 4px rgba(11, 42, 71, 0.06);
+  --ombre-lg: 0 18px 40px rgba(11, 42, 71, 0.14);
+
+  /* ---- Mise en page ---- */
+  --largeur-max: 1140px;
+  --largeur-texte: 68ch;
+  --marge-page: clamp(1rem, 0.5rem + 3vw, 2rem);
+
+  --en-tete-h: 64px;
+}
+
+/* ───────────────────────── Réinitialisation ───────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--en-tete-h) + 1rem);
+}
+
+body {
+  font-family: var(--police-texte);
+  font-size: var(--t-base);
+  line-height: 1.65;
+  color: var(--texte);
+  background: var(--fond);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--marque);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--police-titre);
+  line-height: 1.15;
+  color: var(--bleu-900);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--t-3xl);
+}
+h2 {
+  font-size: var(--t-2xl);
+}
+h3 {
+  font-size: var(--t-xl);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  padding-left: 1.25em;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--or-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ───────────────────────── Accessibilité ───────────────────────── */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -150%);
+  top: 8px;
+  z-index: 1000;
+  background: var(--bleu-900);
+  color: var(--blanc);
+  padding: 0.6rem 1rem;
+  border-radius: var(--rayon-sm);
+  transition: transform 0.15s ease;
+}
+.lien-evitement:focus {
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ───────────────────────── Mise en page ───────────────────────── */
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--marge-page);
+}
+
+.conteneur-etroit {
+  max-width: 760px;
+}
+
+.section {
+  padding-block: var(--espace-section);
+}
+
+.section--sable {
+  background: var(--sable-50);
+}
+.section--bleu-clair {
+  background: var(--bleu-50);
+}
+.section--bleu {
+  background: var(--bleu-800);
+  color: var(--bleu-100);
+}
+.section--bleu h2,
+.section--bleu h3 {
+  color: var(--blanc);
+}
+
+/* Titre de section avec petit chapeau coloré */
+.titre-section {
+  text-align: center;
+  max-width: 44ch;
+  margin-inline: auto;
+  margin-bottom: clamp(2rem, 1rem + 3vw, 3rem);
+}
+.titre-section .chapeau {
+  display: inline-block;
+  font-family: var(--police-texte);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-texte);
+  margin-bottom: 0.5rem;
+}
+.titre-section p {
+  color: var(--texte-doux);
+  margin-top: 0.75rem;
+  font-size: var(--t-lg);
+}
+
+/* ───────────────────────── Grilles ───────────────────────── */
+.grille {
+  display: grid;
+  gap: clamp(1rem, 0.5rem + 2vw, 1.75rem);
+}
+.grille-2 {
+  grid-template-columns: 1fr;
+}
+.grille-3,
+.grille-4 {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 560px) {
+  .grille-2,
+  .grille-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 860px) {
+  .grille-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grille-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ───────────────────────── Boutons ───────────────────────── */
+.btn {
+  --_fond: var(--bleu-700);
+  --_texte: var(--blanc);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 48px; /* grande cible tactile */
+  padding: 0.75rem 1.4rem;
+  font-size: var(--t-base);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: var(--_texte);
+  background: var(--_fond);
+  border: 2px solid var(--_fond);
+  border-radius: var(--rayon-rond);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+  box-shadow: var(--ombre-sm);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ombre);
+}
+.btn:active {
+  transform: translateY(0);
+}
+.btn--accent {
+  --_fond: var(--or-500);
+  --_texte: var(--bleu-900);
+  border-color: var(--or-500);
+}
+.btn--accent:hover {
+  --_fond: var(--or-400);
+}
+.btn--blanc {
+  --_fond: var(--blanc);
+  --_texte: var(--bleu-800);
+  border-color: var(--blanc);
+}
+.btn--contour {
+  --_fond: transparent;
+  --_texte: var(--bleu-700);
+  border-color: currentColor;
+  box-shadow: none;
+}
+.btn--contour-blanc {
+  --_fond: transparent;
+  --_texte: var(--blanc);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+}
+.btn--large {
+  width: 100%;
+}
+@media (min-width: 480px) {
+  .btn--large {
+    width: auto;
+  }
+}
+
+/* ───────────────────────── Cartes ───────────────────────── */
+.carte {
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-lg);
+  padding: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
+  box-shadow: var(--ombre-sm);
+}
+.carte--lien {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.carte--lien:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre-lg);
+  border-color: var(--or-400);
+}
+
+/* ───────────────────────── Motif pyramide ───────────────────────── */
+/* Petit triangle décoratif rappelant le thème « pyramides ». */
+.pyramide {
+  width: 0;
+  height: 0;
+  border-left: 0.6em solid transparent;
+  border-right: 0.6em solid transparent;
+  border-bottom: 1em solid var(--or-500);
+  display: inline-block;
+}
+
+/* Bande de triangles (séparateur décoratif) */
+.frise-pyramides {
+  height: 10px;
+  background-image: linear-gradient(135deg, var(--or-500) 25%, transparent 25%),
+    linear-gradient(225deg, var(--or-500) 25%, transparent 25%);
+  background-size: 20px 20px;
+  background-position: 0 0;
+  background-repeat: repeat-x;
+}
+
+/* ───────────────────────── Divers ───────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.75em;
+  font-size: var(--t-sm);
+  font-weight: 700;
+  border-radius: var(--rayon-rond);
+  background: var(--or-100);
+  color: var(--or-600);
+}
+.badge--vert {
+  background: var(--vert-100);
+  color: var(--vert-600);
+}
+.badge--bleu {
+  background: var(--bleu-100);
+  color: var(--bleu-700);
+}
+
+.etoiles {
+  color: var(--or-500);
+  letter-spacing: 1px;
+}
+
+.prose > * + * {
+  margin-top: 1rem;
+}
+.prose h2 {
+  margin-top: 2rem;
+}
+.prose h3 {
+  margin-top: 1.5rem;
+}
+.prose {
+  max-width: var(--largeur-texte);
+}

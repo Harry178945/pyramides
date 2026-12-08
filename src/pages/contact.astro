@@ -1,0 +1,192 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import PhotoPlaceholder from "../components/PhotoPlaceholder.astro";
+import { site, lienWhatsApp, lienTelephone } from "../data/site";
+---
+
+<BaseLayout
+  titre="Contact"
+  description="Contactez le Complexe Scolaire Les Pyramides à Cotonou : adresse, téléphone, WhatsApp, e-mail, horaires du secrétariat et formulaire de contact."
+>
+  <PageHeader chapeau="Nous joindre" titre="Contact" />
+
+  <section class="section">
+    <div class="conteneur contact">
+      <div class="contact__infos">
+        <div class="carte">
+          <h2>Coordonnées</h2>
+          <ul class="coord">
+            <li><strong>Adresse</strong><span>{site.contact.adresse}</span></li>
+            <li>
+              <strong>Téléphone</strong>
+              <a href={lienTelephone()}>{site.contact.telephones[0]}</a>
+            </li>
+            <li>
+              <strong>WhatsApp</strong>
+              <a href={lienWhatsApp("Bonjour,")} target="_blank" rel="noopener">
+                Écrire sur WhatsApp
+              </a>
+            </li>
+            <li>
+              <strong>E-mail</strong>
+              <a href={`mailto:${site.contact.emailSecretariat}`}>{site.contact.emailSecretariat}</a>
+            </li>
+            <li><strong>Horaires</strong><span>{site.contact.horaires}</span></li>
+          </ul>
+          <div class="contact__boutons">
+            <a href={lienTelephone()} class="btn">Appeler</a>
+            <a href={site.contact.mapsItineraire} class="btn btn--contour" target="_blank" rel="noopener">
+              Itinéraire
+            </a>
+          </div>
+        </div>
+
+        <div class="carte-carte">
+          {
+            site.contact.mapsEmbed ? (
+              <iframe
+                src={site.contact.mapsEmbed}
+                title="Localisation du Complexe Scolaire Les Pyramides"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="carte-maps"
+              />
+            ) : (
+              <PhotoPlaceholder libelle="Carte Google Maps (à intégrer)" ratio="4/3" />
+            )
+          }
+        </div>
+      </div>
+
+      <div class="contact__form">
+        <div class="carte">
+          <h2>Écrivez-nous</h2>
+          <p class="note">Les champs marqués d'un * sont obligatoires.</p>
+          <form
+            name="contact"
+            method="POST"
+            action="/merci"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="formulaire"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="cache-robot">
+              <label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+            <div class="champ">
+              <label for="c-nom">Votre nom *</label>
+              <input id="c-nom" name="nom" type="text" required autocomplete="name" />
+            </div>
+            <div class="champ">
+              <label for="c-tel">Téléphone *</label>
+              <input id="c-tel" name="telephone" type="tel" inputmode="tel" required autocomplete="tel" />
+            </div>
+            <div class="champ">
+              <label for="c-email">E-mail <span class="opt">(facultatif)</span></label>
+              <input id="c-email" name="email" type="email" autocomplete="email" />
+            </div>
+            <div class="champ">
+              <label for="c-message">Votre message *</label>
+              <textarea id="c-message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--accent btn--large">Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (min-width: 920px) {
+    .contact {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .contact__infos {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .coord {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .coord li {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .coord strong {
+    font-size: var(--t-sm);
+    color: var(--texte-doux);
+  }
+  .contact__boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .carte-carte {
+    border-radius: var(--rayon-lg);
+    overflow: hidden;
+  }
+  .carte-maps {
+    width: 100%;
+    aspect-ratio: 4/3;
+    border: 0;
+    display: block;
+  }
+  .note {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    margin-top: 0.5rem;
+  }
+  .formulaire {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .champ {
+    display: grid;
+    gap: 0.35rem;
+  }
+  label {
+    font-weight: 600;
+    font-size: var(--t-sm);
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--texte-doux);
+  }
+  input,
+  textarea {
+    font: inherit;
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    min-height: 48px;
+    border: 1.5px solid var(--gris-300);
+    border-radius: var(--rayon-sm);
+    background: var(--blanc);
+  }
+  textarea {
+    min-height: auto;
+    resize: vertical;
+  }
+  input:focus,
+  textarea:focus {
+    border-color: var(--bleu-600);
+  }
+  .cache-robot {
+    position: absolute;
+    left: -5000px;
+  }
+</style>

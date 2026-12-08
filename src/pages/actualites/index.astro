@@ -1,0 +1,80 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+
+const articles = (await getCollection("actualites", ({ data }) => !data.brouillon)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const formatDate = (d: Date) =>
+  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(d);
+---
+
+<BaseLayout
+  titre="Actualités"
+  description="Les dernières actualités du Complexe Scolaire Les Pyramides : résultats d'examens, événements, sorties et communiqués."
+>
+  <PageHeader
+    chapeau="Actualités"
+    titre="La vie de l'école"
+    intro="Résultats, événements et communiqués du Complexe Scolaire Les Pyramides."
+  />
+
+  <section class="section">
+    <div class="conteneur">
+      {
+        articles.length === 0 ? (
+          <p class="vide">Aucune actualité pour le moment.</p>
+        ) : (
+          <div class="grille grille-3">
+            {articles.map((a) => (
+              <a href={`/actualites/${a.id}`} class="carte carte--lien actu">
+                <span class="badge badge--bleu">{a.data.categorie}</span>
+                <h2 class="actu__titre">{a.data.titre}</h2>
+                <time class="actu__date" datetime={a.data.date.toISOString()}>
+                  {formatDate(a.data.date)}
+                </time>
+                <p class="actu__resume">{a.data.resume}</p>
+                <span class="actu__lien">Lire la suite →</span>
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .actu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    height: 100%;
+  }
+  .actu .badge {
+    align-self: flex-start;
+  }
+  .actu__titre {
+    font-size: var(--t-lg);
+    margin-top: 0.25rem;
+  }
+  .actu__date {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+  }
+  .actu__resume {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    flex-grow: 1;
+  }
+  .actu__lien {
+    font-weight: 700;
+    color: var(--bleu-700);
+  }
+  .vide {
+    text-align: center;
+    color: var(--texte-doux);
+  }
+</style>

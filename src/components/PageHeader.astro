@@ -1,0 +1,39 @@
+---
+interface Props {
+  titre: string;
+  intro?: string;
+  chapeau?: string;
+}
+const { titre, intro, chapeau } = Astro.props;
+---
+
+<div class="entete-page">
+  <div class="conteneur conteneur-etroit">
+    {chapeau && <span class="chapeau">{chapeau}</span>}
+    <h1>{titre}</h1>
+    {intro && <p class="entete-page__intro">{intro}</p>}
+  </div>
+</div>
+
+<style>
+  .entete-page {
+    background: linear-gradient(170deg, var(--bleu-50), var(--sable-50));
+    padding-block: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+    text-align: center;
+    border-bottom: 1px solid var(--bordure);
+  }
+  .chapeau {
+    display: inline-block;
+    font-size: var(--t-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-texte);
+    margin-bottom: 0.5rem;
+  }
+  .entete-page__intro {
+    margin-top: 1rem;
+    font-size: var(--t-lg);
+    color: var(--texte-doux);
+  }
+</style>

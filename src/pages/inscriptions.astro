@@ -1,0 +1,297 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { site, lienWhatsApp } from "../data/site";
+
+const classes = {
+  Maternelle: ["Petite section", "Moyenne section", "Grande section"],
+  Primaire: ["CI", "CP", "CE1", "CE2", "CM1", "CM2"],
+  Collège: ["6e", "5e", "4e", "3e"],
+  Lycée: ["Seconde", "Première", "Terminale"],
+};
+
+const etapes = [
+  "Remplissez le formulaire de préinscription ci-dessous.",
+  "Le secrétariat vous recontacte pour confirmer la place et le dossier.",
+  "Déposez les pièces à fournir et réglez les frais d'inscription.",
+  "La préinscription devient une inscription définitive.",
+];
+
+const pieces = [
+  "Acte de naissance de l'enfant",
+  "Bulletins ou relevé de notes de l'année précédente",
+  "Certificat de transfert (pour un élève venant d'une autre école)",
+  "Photos d'identité récentes",
+  "Pièce d'identité du parent ou tuteur",
+];
+---
+
+<BaseLayout
+  titre="Inscriptions"
+  description="Préinscrivez votre enfant au Complexe Scolaire Les Pyramides à Cotonou. Formulaire en ligne, pièces à fournir et étapes d'inscription."
+>
+  <PageHeader
+    chapeau="Rejoindre l'école"
+    titre="Préinscription en ligne"
+    intro="Quelques minutes suffisent. Le secrétariat vous recontacte rapidement pour finaliser le dossier."
+  />
+
+  <section class="section">
+    <div class="conteneur inscriptions">
+      <!-- Colonne gauche : infos -->
+      <aside class="inscriptions__infos">
+        <div class="carte">
+          <h2>Les étapes</h2>
+          <ol class="etapes">
+            {etapes.map((e) => <li>{e}</li>)}
+          </ol>
+        </div>
+        <div class="carte">
+          <h2>Pièces à fournir</h2>
+          <ul class="pieces">
+            {pieces.map((p) => <li>{p}</li>)}
+          </ul>
+          <p class="note">Liste indicative — à confirmer par le secrétariat.</p>
+        </div>
+        <div class="carte carte-aide">
+          <h2>Besoin d'aide ?</h2>
+          <p>Le secrétariat répond à vos questions.</p>
+          <a
+            href={lienWhatsApp("Bonjour, j'ai une question sur la préinscription.")}
+            class="btn btn--large"
+            target="_blank"
+            rel="noopener">Écrire sur WhatsApp</a
+          >
+        </div>
+      </aside>
+
+      <!-- Colonne droite : formulaire -->
+      <div class="inscriptions__form">
+        <div class="carte">
+          <h2>Formulaire de préinscription</h2>
+          <p class="note">Les champs marqués d'un * sont obligatoires.</p>
+
+          <form
+            name="preinscription"
+            method="POST"
+            action="/merci"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="formulaire"
+          >
+            <!-- Nécessaire au traitement côté hébergeur -->
+            <input type="hidden" name="form-name" value="preinscription" />
+            <!-- Piège anti-robots (invisible) -->
+            <p class="cache-robot">
+              <label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+            </p>
+
+            <fieldset>
+              <legend>L'enfant</legend>
+              <div class="champ">
+                <label for="enfant-nom">Nom et prénom de l'enfant *</label>
+                <input id="enfant-nom" name="enfant_nom" type="text" required autocomplete="off" />
+              </div>
+              <div class="champ-ligne">
+                <div class="champ">
+                  <label for="enfant-naissance">Date de naissance *</label>
+                  <input id="enfant-naissance" name="enfant_naissance" type="date" required />
+                </div>
+                <div class="champ">
+                  <label for="classe">Classe demandée *</label>
+                  <select id="classe" name="classe_demandee" required>
+                    <option value="" disabled selected>Choisir une classe</option>
+                    {
+                      Object.entries(classes).map(([cycle, liste]) => (
+                        <optgroup label={cycle}>
+                          {liste.map((c) => (
+                            <option value={`${cycle} — ${c}`}>{c}</option>
+                          ))}
+                        </optgroup>
+                      ))
+                    }
+                  </select>
+                </div>
+              </div>
+              <div class="champ">
+                <label for="ancienne-ecole">Ancienne école <span class="opt">(facultatif)</span></label>
+                <input id="ancienne-ecole" name="ancienne_ecole" type="text" />
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Le parent / tuteur</legend>
+              <div class="champ">
+                <label for="parent-nom">Votre nom et prénom *</label>
+                <input id="parent-nom" name="parent_nom" type="text" required autocomplete="name" />
+              </div>
+              <div class="champ-ligne">
+                <div class="champ">
+                  <label for="parent-tel">Téléphone (WhatsApp de préférence) *</label>
+                  <input
+                    id="parent-tel"
+                    name="parent_telephone"
+                    type="tel"
+                    required
+                    inputmode="tel"
+                    placeholder="+229 ..."
+                    autocomplete="tel"
+                  />
+                </div>
+                <div class="champ">
+                  <label for="parent-quartier">Quartier *</label>
+                  <input id="parent-quartier" name="parent_quartier" type="text" required />
+                </div>
+              </div>
+              <div class="champ">
+                <label for="parent-email">E-mail <span class="opt">(facultatif)</span></label>
+                <input id="parent-email" name="parent_email" type="email" autocomplete="email" />
+              </div>
+              <div class="champ">
+                <label for="message">Message <span class="opt">(facultatif)</span></label>
+                <textarea id="message" name="message" rows="3"></textarea>
+              </div>
+            </fieldset>
+
+            <label class="consentement">
+              <input type="checkbox" name="consentement" required />
+              <span>
+                J'accepte que ces informations soient utilisées par le secrétariat pour
+                traiter ma demande, conformément à la
+                <a href="/confidentialite">politique de confidentialité</a>. *
+              </span>
+            </label>
+
+            <button type="submit" class="btn btn--accent btn--large">
+              Envoyer ma demande de préinscription
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .inscriptions {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (min-width: 920px) {
+    .inscriptions {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+    .inscriptions__infos {
+      position: sticky;
+      top: calc(var(--en-tete-h) + 1rem);
+    }
+  }
+  .inscriptions__infos {
+    display: grid;
+    gap: 1rem;
+  }
+  .etapes {
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .pieces {
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .carte-aide {
+    background: var(--bleu-50);
+    border-color: var(--bleu-100);
+  }
+  .carte-aide .btn {
+    margin-top: 1rem;
+  }
+  .note {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    margin-top: 0.5rem;
+  }
+
+  /* Formulaire */
+  .formulaire {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  legend {
+    font-family: var(--police-titre);
+    font-weight: 700;
+    font-size: var(--t-lg);
+    color: var(--bleu-900);
+    margin-bottom: 0.25rem;
+    padding: 0;
+  }
+  .champ {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .champ-ligne {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 520px) {
+    .champ-ligne {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  label {
+    font-weight: 600;
+    font-size: var(--t-sm);
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--texte-doux);
+  }
+  input,
+  select,
+  textarea {
+    font: inherit;
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    min-height: 48px;
+    border: 1.5px solid var(--gris-300);
+    border-radius: var(--rayon-sm);
+    background: var(--blanc);
+    color: var(--texte);
+  }
+  textarea {
+    min-height: auto;
+    resize: vertical;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--bleu-600);
+  }
+  .consentement {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-weight: 400;
+    font-size: var(--t-sm);
+    color: var(--texte-doux);
+  }
+  .consentement input {
+    width: auto;
+    min-height: auto;
+    margin-top: 0.25rem;
+  }
+  .cache-robot {
+    position: absolute;
+    left: -5000px;
+  }
+</style>

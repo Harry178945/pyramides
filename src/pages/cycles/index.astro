@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import CycleCard from "../../components/CycleCard.astro";
+import CtaInscription from "../../components/CtaInscription.astro";
+import { cycles } from "../../data/cycles";
+---
+
+<BaseLayout
+  titre="Nos cycles"
+  description="De la maternelle à la Terminale : découvrez les quatre cycles du Complexe Scolaire Les Pyramides à Cotonou."
+>
+  <PageHeader
+    chapeau="Nos cycles"
+    titre="Un parcours complet, de 3 à 18 ans"
+    intro="Maternelle, primaire, collège et lycée : un accompagnement cohérent dans un seul établissement."
+  />
+  <section class="section">
+    <div class="conteneur">
+      <div class="grille grille-4">
+        {cycles.map((cycle) => <CycleCard cycle={cycle} />)}
+      </div>
+    </div>
+  </section>
+  <CtaInscription />
+</BaseLayout>

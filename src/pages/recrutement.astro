@@ -1,0 +1,169 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+
+// Offres d'emploi — À CONFIRMER par la direction
+const offres = [
+  { poste: "Enseignant(e) de mathématiques (collège/lycée)", type: "Temps plein", statut: "ouvert" },
+  { poste: "Enseignant(e) du primaire", type: "Temps plein", statut: "ouvert" },
+  { poste: "Éducateur / éducatrice de maternelle", type: "Temps plein", statut: "ouvert" },
+];
+---
+
+<BaseLayout
+  titre="Recrutement"
+  description="Le Complexe Scolaire Les Pyramides recrute des enseignants à Cotonou. Consultez les offres et déposez votre candidature avec CV."
+>
+  <PageHeader
+    chapeau="Rejoindre l'équipe"
+    titre="Recrutement"
+    intro="Vous souhaitez enseigner dans un établissement sérieux et chaleureux ? Rejoignez-nous."
+  />
+
+  <section class="section">
+    <div class="conteneur conteneur-etroit">
+      <h2>Offres en cours</h2>
+      <ul class="offres">
+        {
+          offres.map((o) => (
+            <li class="carte offre">
+              <div>
+                <h3>{o.poste}</h3>
+                <span class="offre__type">{o.type}</span>
+              </div>
+              <span class="badge badge--vert">Ouvert</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="note">Offres indicatives, à mettre à jour par la direction.</p>
+
+      <h2 class="sous-titre">Déposer ma candidature</h2>
+      <div class="carte">
+        <form
+          name="candidature"
+          method="POST"
+          action="/merci"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          enctype="multipart/form-data"
+          class="formulaire"
+        >
+          <input type="hidden" name="form-name" value="candidature" />
+          <p class="cache-robot">
+            <label>Ne pas remplir : <input name="bot-field" tabindex="-1" /></label>
+          </p>
+          <div class="champ">
+            <label for="r-nom">Nom et prénom *</label>
+            <input id="r-nom" name="nom" type="text" required autocomplete="name" />
+          </div>
+          <div class="champ-ligne">
+            <div class="champ">
+              <label for="r-tel">Téléphone *</label>
+              <input id="r-tel" name="telephone" type="tel" inputmode="tel" required />
+            </div>
+            <div class="champ">
+              <label for="r-email">E-mail *</label>
+              <input id="r-email" name="email" type="email" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="champ">
+            <label for="r-poste">Poste visé *</label>
+            <input id="r-poste" name="poste" type="text" required placeholder="Ex. Enseignant de français" />
+          </div>
+          <div class="champ">
+            <label for="r-cv">Votre CV (PDF) *</label>
+            <input id="r-cv" name="cv" type="file" accept="application/pdf" required />
+          </div>
+          <div class="champ">
+            <label for="r-message">Message <span class="opt">(facultatif)</span></label>
+            <textarea id="r-message" name="message" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn btn--accent btn--large">Envoyer ma candidature</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .offres {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .offre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .offre h3 {
+    font-size: var(--t-lg);
+  }
+  .offre__type {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+  }
+  .sous-titre {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .note {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    margin-top: 0.75rem;
+  }
+  .formulaire {
+    display: grid;
+    gap: 1rem;
+  }
+  .champ {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .champ-ligne {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 520px) {
+    .champ-ligne {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  label {
+    font-weight: 600;
+    font-size: var(--t-sm);
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--texte-doux);
+  }
+  input,
+  textarea {
+    font: inherit;
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    min-height: 48px;
+    border: 1.5px solid var(--gris-300);
+    border-radius: var(--rayon-sm);
+    background: var(--blanc);
+  }
+  input[type="file"] {
+    padding: 0.5rem;
+  }
+  textarea {
+    min-height: auto;
+    resize: vertical;
+  }
+  input:focus,
+  textarea:focus {
+    border-color: var(--bleu-600);
+  }
+  .cache-robot {
+    position: absolute;
+    left: -5000px;
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout
+  titre="Politique de confidentialité"
+  description="Politique de confidentialité du Complexe Scolaire Les Pyramides : données collectées, finalité et protection, conformément au Code du numérique du Bénin."
+  noindex={true}
+>
+  <PageHeader titre="Politique de confidentialité" />
+  <section class="section">
+    <div class="conteneur conteneur-etroit prose">
+      <p class="note">
+        Modèle à faire valider. Le {site.nom} respecte le Code du numérique du Bénin
+        (loi n° 2017-20) sous le contrôle de l'APDP.
+      </p>
+
+      <h2>Données que nous collectons</h2>
+      <p>
+        Via les formulaires de préinscription, de contact et de candidature, nous
+        collectons uniquement les informations nécessaires au traitement de votre demande :
+        nom de l'enfant et date de naissance, classe demandée, nom et coordonnées du parent
+        (téléphone, quartier, e-mail éventuel), et, pour le recrutement, les informations
+        du CV.
+      </p>
+
+      <h2>Pourquoi nous les collectons</h2>
+      <p>
+        Ces données servent exclusivement à traiter votre demande (préinscription, réponse
+        à une question, étude d'une candidature) et à vous recontacter. Elles ne sont ni
+        vendues, ni cédées à des tiers à des fins commerciales.
+      </p>
+
+      <h2>Données concernant des mineurs</h2>
+      <p>
+        Le formulaire de préinscription recueille des données relatives à des enfants
+        mineurs. Elles sont fournies par le parent ou le tuteur légal, limitées au strict
+        nécessaire et conservées de manière sécurisée par le secrétariat.
+      </p>
+
+      <h2>Photos des élèves</h2>
+      <p>
+        Les photos d'élèves ne sont publiées sur le site ou les réseaux sociaux qu'avec
+        l'accord écrit des parents, recueilli au moment de l'inscription.
+      </p>
+
+      <h2>Durée de conservation</h2>
+      <p>
+        Les données sont conservées le temps nécessaire au traitement de la demande, puis
+        archivées ou supprimées conformément à la réglementation.
+      </p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Vous pouvez demander l'accès, la rectification ou la suppression de vos données en
+        écrivant à
+        <a href={`mailto:${site.contact.emailSecretariat}`}>{site.contact.emailSecretariat}</a>.
+      </p>
+
+      <h2>Mesure d'audience</h2>
+      <p>
+        Le site peut utiliser un outil de mesure d'audience respectueux de la vie privée
+        pour améliorer le service. <em>(À préciser selon l'outil retenu.)</em>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .note {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    font-style: italic;
+  }
+</style>

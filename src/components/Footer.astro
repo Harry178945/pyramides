@@ -1,0 +1,134 @@
+---
+import { site, lienTelephone } from "../data/site";
+import { navigation } from "../data/navigation";
+const annee = new Date().getFullYear();
+---
+
+<div class="frise-pyramides" aria-hidden="true"></div>
+<footer class="pied">
+  <div class="conteneur pied__grille">
+    <div class="pied__bloc">
+      <p class="pied__nom">{site.nom}</p>
+      <p class="pied__ligne">{site.statut}</p>
+      <p class="pied__ligne">{site.contact.adresse}</p>
+      <p class="pied__ligne">
+        <a href={lienTelephone()}>{site.contact.telephones[0]}</a>
+      </p>
+      <p class="pied__ligne">
+        <a href={`mailto:${site.contact.emailSecretariat}`}>{site.contact.emailSecretariat}</a>
+      </p>
+      <p class="pied__ligne pied__horaires">{site.contact.horaires}</p>
+    </div>
+
+    <nav class="pied__bloc" aria-label="Plan du site">
+      <h2 class="pied__titre">Le site</h2>
+      <ul>
+        {navigation.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="pied__bloc">
+      <h2 class="pied__titre">Nous suivre</h2>
+      <ul class="pied__reseaux">
+        {site.reseaux.facebook && <li><a href={site.reseaux.facebook}>Facebook</a></li>}
+        {site.reseaux.instagram && <li><a href={site.reseaux.instagram}>Instagram</a></li>}
+        {site.reseaux.tiktok && <li><a href={site.reseaux.tiktok}>TikTok</a></li>}
+        {!site.reseaux.facebook && !site.reseaux.instagram && !site.reseaux.tiktok && (
+          <li class="pied__ligne">Réseaux à venir</li>
+        )}
+      </ul>
+
+      {site.espaceParents.actif && (
+        <a href={site.espaceParents.url} class="btn btn--contour-blanc pied__parents">
+          Espace parents
+        </a>
+      )}
+    </div>
+  </div>
+
+  <div class="pied__bas">
+    <div class="conteneur pied__bas-contenu">
+      <p>© {annee} {site.nom}. Tous droits réservés.</p>
+      <nav aria-label="Informations légales">
+        <a href="/mentions-legales">Mentions légales</a>
+        <span aria-hidden="true">·</span>
+        <a href="/confidentialite">Confidentialité</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pied {
+    background: var(--bleu-900);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: var(--t-sm);
+  }
+  .pied__grille {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 2rem + 3vw, 3.5rem);
+  }
+  @media (min-width: 720px) {
+    .pied__grille {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+  .pied__nom {
+    font-family: var(--police-titre);
+    font-size: var(--t-lg);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  .pied__ligne {
+    margin-top: 0.3rem;
+  }
+  .pied__horaires {
+    margin-top: 0.75rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+  .pied__titre {
+    font-family: var(--police-texte);
+    font-size: var(--t-base);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+  .pied a {
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+  }
+  .pied a:hover {
+    color: var(--or-400);
+    text-decoration: underline;
+  }
+  .pied ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .pied__parents {
+    margin-top: 1.25rem;
+  }
+  .pied__bas {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: var(--t-xs);
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .pied__bas-contenu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 1rem;
+  }
+  .pied__bas nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+</style>

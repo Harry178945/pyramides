@@ -1,0 +1,46 @@
+---
+import type { Cycle } from "../data/cycles";
+interface Props {
+  cycle: Cycle;
+}
+const { cycle } = Astro.props;
+---
+
+<a href={`/cycles/${cycle.slug}`} class="carte carte--lien cycle">
+  <span class="cycle__icone" aria-hidden="true">{cycle.icone}</span>
+  <h3 class="cycle__nom">{cycle.nom}</h3>
+  <p class="cycle__ages">{cycle.ages}</p>
+  <p class="cycle__resume">{cycle.resume}</p>
+  <span class="cycle__lien">Découvrir →</span>
+</a>
+
+<style>
+  .cycle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    height: 100%;
+  }
+  .cycle__icone {
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .cycle__nom {
+    margin-top: 0.4rem;
+  }
+  .cycle__ages {
+    font-weight: 700;
+    color: var(--accent-texte);
+    font-size: var(--t-sm);
+  }
+  .cycle__resume {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    flex-grow: 1;
+  }
+  .cycle__lien {
+    margin-top: 0.5rem;
+    font-weight: 700;
+    color: var(--bleu-700);
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import { site } from "../data/site";
+interface Props {
+  variante?: "couleur" | "blanc";
+}
+const { variante = "couleur" } = Astro.props;
+const couleurTexte = variante === "blanc" ? "#ffffff" : "var(--bleu-900)";
+const couleurSousTitre = variante === "blanc" ? "rgba(255,255,255,.75)" : "var(--gris-600)";
+---
+
+<span class="logo">
+  <svg
+    class="logo__marque"
+    viewBox="0 0 48 48"
+    width="40"
+    height="40"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <!-- Trois pyramides superposées -->
+    <polygon points="24,6 42,40 6,40" fill="var(--bleu-700)" />
+    <polygon points="24,6 24,40 6,40" fill="var(--bleu-800)" />
+    <polygon points="24,16 33,40 15,40" fill="var(--or-500)" />
+  </svg>
+  <span class="logo__texte">
+    <strong style={`color:${couleurTexte}`}>Les Pyramides</strong>
+    <small style={`color:${couleurSousTitre}`}>Complexe Scolaire · Cotonou</small>
+  </span>
+  <span class="visuellement-cache">{site.nom}</span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .logo__marque {
+    flex-shrink: 0;
+  }
+  .logo__texte {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .logo__texte strong {
+    font-family: var(--police-titre);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .logo__texte small {
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 380px) {
+    .logo__texte small {
+      display: none;
+    }
+  }
+</style>

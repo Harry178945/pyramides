@@ -1,0 +1,58 @@
+---
+/**
+ * Emplacement réservé à une vraie photo (la séance photo est prévue — voir
+ * cahier des charges). Remplacer ce composant par le composant <Image /> d'Astro
+ * une fois les photos livrées, pour l'optimisation WebP automatique.
+ */
+interface Props {
+  libelle: string;
+  ratio?: string; // ex. "16/9", "4/3", "1/1"
+  rond?: boolean;
+}
+const { libelle, ratio = "16/9", rond = false } = Astro.props;
+---
+
+<div
+  class:list={["photo-placeholder", { "photo-placeholder--rond": rond }]}
+  style={`aspect-ratio:${ratio}`}
+  role="img"
+  aria-label={`Photo à venir : ${libelle}`}
+>
+  <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+    <polygon points="24,10 40,38 8,38" fill="currentColor" opacity="0.9" />
+    <polygon points="24,18 32,38 16,38" fill="var(--or-400)" />
+  </svg>
+  <span>{libelle}</span>
+  <small>Photo à venir</small>
+</div>
+
+<style>
+  .photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    background: linear-gradient(135deg, var(--bleu-100), var(--bleu-50));
+    color: var(--bleu-700);
+    border: 2px dashed var(--bleu-600);
+    border-radius: var(--rayon-lg);
+    text-align: center;
+    padding: 1rem;
+  }
+  .photo-placeholder--rond {
+    border-radius: var(--rayon-rond);
+  }
+  .photo-placeholder span {
+    font-weight: 700;
+    font-size: var(--t-sm);
+    max-width: 24ch;
+  }
+  .photo-placeholder small {
+    font-size: var(--t-xs);
+    color: var(--gris-600);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+</style>

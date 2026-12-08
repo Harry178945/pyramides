@@ -1,0 +1,190 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import CtaInscription from "../components/CtaInscription.astro";
+
+// Résultats aux examens nationaux — À CONFIRMER (3 dernières années)
+const resultats = [
+  { annee: "2026", cep: "— %", bepc: "— %", bac: "— %" },
+  { annee: "2025", cep: "— %", bepc: "— %", bac: "— %" },
+  { annee: "2024", cep: "— %", bepc: "— %", bac: "— %" },
+];
+
+const activites = [
+  { icone: "⚽", titre: "Sport", texte: "Football, athlétisme et autres activités sportives." },
+  { icone: "🎭", titre: "Clubs", texte: "Théâtre, lecture, sciences, club d'anglais…" },
+  { icone: "🚌", titre: "Sorties", texte: "Sorties pédagogiques et visites éducatives." },
+  { icone: "🎉", titre: "Fêtes", texte: "Journée culturelle, remise des prix, fêtes de fin d'année." },
+];
+
+// Documents téléchargeables (PDF à fournir par l'école et à placer dans /public/documents/)
+const documents = [
+  { nom: "Règlement intérieur", fichier: "/documents/reglement-interieur.pdf" },
+  { nom: "Liste des fournitures", fichier: "/documents/fournitures.pdf" },
+  { nom: "Calendrier scolaire", fichier: "/documents/calendrier-scolaire.pdf" },
+];
+---
+
+<BaseLayout
+  titre="Résultats et vie scolaire"
+  description="Résultats aux examens nationaux (CEP, BEPC, BAC), clubs, sport, sorties et documents à télécharger du Complexe Scolaire Les Pyramides."
+>
+  <PageHeader
+    chapeau="Résultats & vie scolaire"
+    titre="Une école qui réussit et qui vit"
+    intro="Nos résultats aux examens, nos activités et les documents utiles aux familles."
+  />
+
+  <section class="section">
+    <div class="conteneur conteneur-etroit">
+      <h2>Résultats aux examens nationaux</h2>
+      <p class="note">Taux de réussite à confirmer par la direction.</p>
+      <div class="tableau-enveloppe">
+        <table class="tableau">
+          <thead>
+            <tr>
+              <th scope="col">Année</th>
+              <th scope="col">CEP</th>
+              <th scope="col">BEPC</th>
+              <th scope="col">BAC</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              resultats.map((r) => (
+                <tr>
+                  <th scope="row">{r.annee}</th>
+                  <td>{r.cep}</td>
+                  <td>{r.bepc}</td>
+                  <td>{r.bac}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bleu-clair">
+    <div class="conteneur">
+      <div class="titre-section">
+        <span class="chapeau">Au-delà des cours</span>
+        <h2>Clubs, sport et sorties</h2>
+      </div>
+      <div class="grille grille-4">
+        {
+          activites.map((a) => (
+            <div class="carte activite">
+              <span class="activite__icone" aria-hidden="true">{a.icone}</span>
+              <h3>{a.titre}</h3>
+              <p>{a.texte}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur conteneur-etroit">
+      <h2>Documents à télécharger</h2>
+      <ul class="docs">
+        {
+          documents.map((d) => (
+            <li>
+              <a href={d.fichier} class="doc">
+                <span class="doc__icone" aria-hidden="true">📄</span>
+                <span>{d.nom}</span>
+                <span class="doc__action">PDF ↓</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="note">Les fichiers PDF sont à fournir par l'école (dossier /documents).</p>
+    </div>
+  </section>
+
+  <CtaInscription />
+</BaseLayout>
+
+<style>
+  .tableau-enveloppe {
+    overflow-x: auto;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    margin-top: 1rem;
+  }
+  .tableau {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--blanc);
+    min-width: 420px;
+  }
+  .tableau th,
+  .tableau td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--gris-100);
+  }
+  .tableau thead th {
+    background: var(--bleu-700);
+    color: #fff;
+    font-size: var(--t-sm);
+  }
+  .tableau tbody th {
+    color: var(--bleu-900);
+  }
+  .note {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    margin-top: 0.75rem;
+  }
+  .activite {
+    text-align: center;
+  }
+  .activite__icone {
+    font-size: 2rem;
+  }
+  .activite h3 {
+    margin-top: 0.5rem;
+    font-size: var(--t-lg);
+  }
+  .activite p {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    margin-top: 0.3rem;
+  }
+  .docs {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .doc {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    text-decoration: none;
+    color: var(--texte);
+    font-weight: 600;
+    transition: border-color 0.15s ease;
+  }
+  .doc:hover {
+    border-color: var(--or-400);
+  }
+  .doc__icone {
+    font-size: 1.5rem;
+  }
+  .doc__action {
+    margin-left: auto;
+    color: var(--bleu-700);
+    white-space: nowrap;
+  }
+</style>

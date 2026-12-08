@@ -1,0 +1,272 @@
+---
+import { navigation } from "../data/navigation";
+import { site } from "../data/site";
+import Logo from "./Logo.astro";
+
+const chemin = Astro.url.pathname;
+const estActif = (href: string) =>
+  href === "/" ? chemin === "/" : chemin.startsWith(href);
+---
+
+<header class="entete">
+  <div class="conteneur entete__barre">
+    <a href="/" class="entete__logo" aria-label={`${site.nom} — accueil`}>
+      <Logo />
+    </a>
+
+    <nav class="nav-bureau" aria-label="Navigation principale">
+      <ul>
+        {
+          navigation.map((item) => (
+            <li class={item.enfants ? "a-sous-menu" : ""}>
+              <a href={item.href} aria-current={estActif(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+              {item.enfants && (
+                <ul class="sous-menu">
+                  {item.enfants.map((e) => (
+                    <li>
+                      <a href={e.href}>{e.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a href="/inscriptions" class="btn btn--accent entete__cta">Préinscrire mon enfant</a>
+
+    <button
+      class="burger"
+      aria-expanded="false"
+      aria-controls="menu-mobile"
+      aria-label="Ouvrir le menu"
+    >
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Menu mobile -->
+  <nav id="menu-mobile" class="nav-mobile" aria-label="Navigation principale" hidden>
+    <ul class="conteneur">
+      {
+        navigation.map((item) => (
+          <li>
+            <a href={item.href} aria-current={estActif(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
+            {item.enfants && (
+              <ul class="nav-mobile__enfants">
+                {item.enfants.map((e) => (
+                  <li>
+                    <a href={e.href}>{e.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+      <li class="nav-mobile__cta">
+        <a href="/inscriptions" class="btn btn--accent btn--large">Préinscrire mon enfant</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .entete {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--blanc);
+    border-bottom: 1px solid var(--bordure);
+    box-shadow: var(--ombre-sm);
+  }
+  .entete__barre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--en-tete-h);
+  }
+  .entete__logo {
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  /* CTA visible sur grand écran seulement */
+  .entete__cta {
+    display: none;
+  }
+
+  /* ---- Navigation bureau ---- */
+  .nav-bureau {
+    display: none;
+  }
+  .nav-bureau ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.25rem;
+  }
+  .nav-bureau a {
+    display: block;
+    padding: 0.5rem 0.7rem;
+    color: var(--gris-700);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: var(--t-sm);
+    border-radius: var(--rayon-sm);
+    white-space: nowrap;
+  }
+  .nav-bureau a:hover {
+    background: var(--bleu-50);
+    color: var(--bleu-700);
+  }
+  .nav-bureau a[aria-current="page"] {
+    color: var(--bleu-700);
+  }
+  .nav-bureau a[aria-current="page"]::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: var(--or-500);
+    border-radius: 2px;
+    margin-top: 2px;
+  }
+  .a-sous-menu {
+    position: relative;
+  }
+  .sous-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-lg);
+    padding: 0.4rem;
+    display: none;
+    flex-direction: column;
+  }
+  .a-sous-menu:hover .sous-menu,
+  .a-sous-menu:focus-within .sous-menu {
+    display: flex;
+  }
+
+  /* ---- Burger ---- */
+  .burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-sm);
+  }
+  .burger span {
+    display: block;
+    height: 2.5px;
+    background: var(--bleu-800);
+    border-radius: 2px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .burger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+  .burger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .burger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
+
+  /* ---- Menu mobile ---- */
+  .nav-mobile {
+    border-top: 1px solid var(--bordure);
+    background: var(--blanc);
+    max-height: calc(100dvh - var(--en-tete-h));
+    overflow-y: auto;
+  }
+  .nav-mobile[hidden] {
+    display: none;
+  }
+  .nav-mobile ul {
+    list-style: none;
+    margin: 0;
+    padding-block: 0.5rem;
+  }
+  .nav-mobile > ul > li > a {
+    display: block;
+    padding: 0.9rem 0.25rem;
+    font-size: var(--t-lg);
+    font-weight: 600;
+    color: var(--gris-900);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gris-100);
+  }
+  .nav-mobile > ul > li > a[aria-current="page"] {
+    color: var(--bleu-700);
+  }
+  .nav-mobile__enfants {
+    padding: 0 0 0.5rem 1rem !important;
+  }
+  .nav-mobile__enfants a {
+    display: block;
+    padding: 0.6rem 0.25rem;
+    color: var(--gris-600);
+    text-decoration: none;
+    border-bottom: none !important;
+  }
+  .nav-mobile__cta {
+    padding: 1rem 0;
+  }
+
+  /* ---- Bascule bureau ---- */
+  @media (min-width: 1000px) {
+    .burger {
+      display: none;
+    }
+    .nav-mobile {
+      display: none !important;
+    }
+    .nav-bureau {
+      display: block;
+    }
+    .entete__cta {
+      display: inline-flex;
+    }
+  }
+</style>
+
+<script>
+  const burger = document.querySelector<HTMLButtonElement>(".burger");
+  const menu = document.getElementById("menu-mobile");
+  if (burger && menu) {
+    burger.addEventListener("click", () => {
+      const ouvert = burger.getAttribute("aria-expanded") === "true";
+      burger.setAttribute("aria-expanded", String(!ouvert));
+      burger.setAttribute("aria-label", ouvert ? "Ouvrir le menu" : "Fermer le menu");
+      menu.hidden = ouvert;
+      document.body.style.overflow = ouvert ? "" : "hidden";
+    });
+    // Ferme le menu après un clic sur un lien
+    menu.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => {
+        burger.setAttribute("aria-expanded", "false");
+        burger.setAttribute("aria-label", "Ouvrir le menu");
+        menu.hidden = true;
+        document.body.style.overflow = "";
+      })
+    );
+  }
+</script>

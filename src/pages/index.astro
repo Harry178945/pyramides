@@ -1,0 +1,325 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CycleCard from "../components/CycleCard.astro";
+import PhotoPlaceholder from "../components/PhotoPlaceholder.astro";
+import { cycles } from "../data/cycles";
+import { temoignages } from "../data/temoignages";
+import { site, lienWhatsApp, lienTelephone } from "../data/site";
+
+// 3 dernières actualités publiées
+const actus = (await getCollection("actualites", ({ data }) => !data.brouillon))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const formatDate = (d: Date) =>
+  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric" }).format(d);
+
+const chiffres = [
+  { valeur: `${site.chiffres.eleves}+`, libelle: "élèves accueillis" },
+  { valeur: `${site.chiffres.reussiteCEP}%`, libelle: "de réussite au CEP" },
+  { valeur: `${site.chiffres.reussiteBAC}%`, libelle: "de réussite au BAC" },
+  { valeur: `${site.fondation.anciennete} ans`, libelle: "au service des familles" },
+];
+---
+
+<BaseLayout
+  titre="Accueil"
+  description="Complexe Scolaire Les Pyramides à Cotonou : école privée de la maternelle à la Terminale. Préinscrivez votre enfant en ligne."
+>
+  <!-- ░░░ HERO ░░░ -->
+  <section class="hero">
+    <div class="conteneur hero__grille">
+      <div class="hero__texte">
+        <p class="badge badge--bleu">École privée · Cotonou, Bénin</p>
+        <h1>{site.slogan}</h1>
+        <p class="hero__accroche">{site.accroche}</p>
+        <div class="hero__actions">
+          <a href="/inscriptions" class="btn btn--accent btn--large">Préinscrire mon enfant</a>
+          <a
+            href={lienWhatsApp("Bonjour, je souhaite des informations sur les inscriptions.")}
+            class="btn btn--contour btn--large"
+            target="_blank"
+            rel="noopener"
+          >
+            Écrire sur WhatsApp
+          </a>
+        </div>
+        <p class="hero__avis">
+          <span class="etoiles" aria-hidden="true">★★★★★</span>
+          <strong>{site.google.note.toLocaleString("fr-FR")}/5</strong>
+          sur Google ({site.google.nombreAvis} avis)
+        </p>
+      </div>
+      <div class="hero__photo">
+        <PhotoPlaceholder libelle="Élèves et bâtiment de l'école" ratio="4/3" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ LES 4 CYCLES ░░░ -->
+  <section class="section">
+    <div class="conteneur">
+      <div class="titre-section">
+        <span class="chapeau">Nos cycles</span>
+        <h2>De la maternelle à la Terminale</h2>
+        <p>Un parcours complet et cohérent, dans un seul établissement de confiance.</p>
+      </div>
+      <div class="grille grille-4">
+        {cycles.map((cycle) => <CycleCard cycle={cycle} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ CHIFFRES CLÉS ░░░ -->
+  <section class="section section--bleu">
+    <div class="conteneur">
+      <div class="titre-section">
+        <h2>L'école en quelques chiffres</h2>
+      </div>
+      <div class="grille grille-4 chiffres">
+        {
+          chiffres.map((c) => (
+            <div class="chiffre">
+              <span class="chiffre__valeur">{c.valeur}</span>
+              <span class="chiffre__libelle">{c.libelle}</span>
+            </div>
+          ))
+        }
+      </div>
+      <p class="chiffres__note">Chiffres à confirmer par la direction.</p>
+    </div>
+  </section>
+
+  <!-- ░░░ AVIS & TÉMOIGNAGES ░░░ -->
+  <section class="section section--bleu-clair">
+    <div class="conteneur">
+      <div class="titre-section">
+        <span class="chapeau">La confiance des parents</span>
+        <h2>Ce que disent les familles</h2>
+        <p>
+          <span class="etoiles" aria-hidden="true">★★★★★</span>
+          <strong>{site.google.note.toLocaleString("fr-FR")}/5</strong> sur Google
+          ({site.google.nombreAvis} avis)
+        </p>
+      </div>
+      <div class="grille grille-3">
+        {
+          temoignages.map((t) => (
+            <figure class="carte temoignage">
+              <blockquote>« {t.texte} »</blockquote>
+              <figcaption>
+                <strong>{t.auteur}</strong>
+                <span>{t.detail}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ DERNIÈRES ACTUALITÉS ░░░ -->
+  <section class="section">
+    <div class="conteneur">
+      <div class="titre-section">
+        <span class="chapeau">Actualités</span>
+        <h2>La vie de l'école</h2>
+      </div>
+      <div class="grille grille-3">
+        {
+          actus.map((a) => (
+            <a href={`/actualites/${a.id}`} class="carte carte--lien actu">
+              <span class="badge badge--bleu">{a.data.categorie}</span>
+              <h3 class="actu__titre">{a.data.titre}</h3>
+              <time class="actu__date" datetime={a.data.date.toISOString()}>
+                {formatDate(a.data.date)}
+              </time>
+              <p class="actu__resume">{a.data.resume}</p>
+              <span class="actu__lien">Lire la suite →</span>
+            </a>
+          ))
+        }
+      </div>
+      <p class="centre">
+        <a href="/actualites" class="btn btn--contour">Toutes les actualités</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ░░░ LOCALISATION + CONTACT ░░░ -->
+  <section class="section section--sable">
+    <div class="conteneur localisation">
+      <div>
+        <span class="chapeau">Nous trouver</span>
+        <h2>Venez nous rencontrer</h2>
+        <p class="localisation__adresse">{site.contact.adresse}</p>
+        <p>{site.contact.horaires}</p>
+        <div class="localisation__actions">
+          <a href={lienTelephone()} class="btn">Appeler le secrétariat</a>
+          <a
+            href={site.contact.mapsItineraire}
+            class="btn btn--contour"
+            target="_blank"
+            rel="noopener"
+          >
+            Itinéraire
+          </a>
+        </div>
+      </div>
+      <PhotoPlaceholder libelle="Carte de localisation (Google Maps)" ratio="4/3" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---- Hero ---- */
+  .hero {
+    background: linear-gradient(170deg, var(--bleu-50) 0%, var(--sable-50) 100%);
+    padding-block: clamp(2rem, 1rem + 5vw, 4.5rem);
+  }
+  .hero__grille {
+    display: grid;
+    gap: clamp(1.5rem, 1rem + 3vw, 3rem);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero__grille {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+  .hero h1 {
+    margin-top: 0.75rem;
+  }
+  .hero__accroche {
+    font-size: var(--t-lg);
+    color: var(--texte-doux);
+    margin-top: 1rem;
+    max-width: 44ch;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .hero__avis {
+    margin-top: 1.25rem;
+    font-size: var(--t-sm);
+    color: var(--texte-doux);
+  }
+
+  /* ---- Chiffres ---- */
+  .chiffres {
+    text-align: center;
+  }
+  .chiffre {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem;
+  }
+  .chiffre__valeur {
+    font-family: var(--police-titre);
+    font-size: var(--t-3xl);
+    font-weight: 700;
+    color: var(--or-400);
+    line-height: 1;
+  }
+  .chiffre__libelle {
+    color: var(--bleu-100);
+    font-size: var(--t-sm);
+  }
+  .chiffres__note {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: var(--t-xs);
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* ---- Témoignages ---- */
+  .temoignage {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+  }
+  .temoignage blockquote {
+    margin: 0;
+    font-size: var(--t-lg);
+    color: var(--gris-900);
+    flex-grow: 1;
+  }
+  .temoignage figcaption {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--bordure);
+    padding-top: 0.75rem;
+  }
+  .temoignage figcaption span {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+  }
+
+  /* ---- Actus ---- */
+  .actu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    height: 100%;
+  }
+  .actu .badge {
+    align-self: flex-start;
+  }
+  .actu__titre {
+    margin-top: 0.25rem;
+  }
+  .actu__date {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+  }
+  .actu__resume {
+    color: var(--texte-doux);
+    font-size: var(--t-sm);
+    flex-grow: 1;
+  }
+  .actu__lien {
+    font-weight: 700;
+    color: var(--bleu-700);
+  }
+  .centre {
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  /* ---- Localisation ---- */
+  .localisation {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 800px) {
+    .localisation {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .localisation .chapeau {
+    display: inline-block;
+    font-size: var(--t-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-texte);
+    margin-bottom: 0.5rem;
+  }
+  .localisation__adresse {
+    font-weight: 700;
+    margin-top: 1rem;
+  }
+  .localisation__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+</style>
